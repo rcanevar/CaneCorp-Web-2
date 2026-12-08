@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Política de privacidad — Canecorp</title>
+  <meta name="description" content="Política de privacidad de Canecorp: qué datos personales tratamos en este sitio y en Atlas B1 para WhatsApp, para qué, con quién los compartimos y cómo ejercer tus derechos.">
+  <meta name="robots" content="index, follow">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #f8f7f4; --bg2: #ffffff; --text: #1a1a18; --text2: #5a5a55;
+      --accent: #1a4fa8; --accent2: #e8f0fc; --border: rgba(0,0,0,0.1); --radius: 12px;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+
+    /* NAV (igual a la home) */
+    nav {
+      background: var(--bg2); border-bottom: 1px solid var(--border);
+      padding: 0 40px; display: flex; align-items: center; justify-content: space-between;
+      height: 74px; position: sticky; top: 0; z-index: 100;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .brand img { height: 100px; }
+    .logo { font-size: 38px; font-weight: 700; color: var(--accent); letter-spacing: -0.5px; }
+    .logo span { font-size: 32px; color: var(--text); }
+    nav ul { list-style: none; display: flex; gap: 32px; }
+    nav ul li a { text-decoration: none; color: var(--text2); font-size: 14px; transition: color 0.2s; }
+    nav ul li a:hover { color: var(--accent); }
+
+    /* HERO */
+    .page-hero {
+      background: linear-gradient(135deg, #0f2d6b 0%, #1a4fa8 60%, #2563c4 100%);
+      color: #fff; padding: 80px 40px; text-align: center;
+    }
+    .section-label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; color: #7db3ff; margin-bottom: 12px; }
+    .page-hero h1 { font-size: clamp(28px, 4vw, 46px); font-weight: 700; letter-spacing: -1px; margin-bottom: 14px; }
+    .page-hero p { font-size: 17px; color: rgba(255,255,255,0.75); max-width: 560px; margin: 0 auto; }
+    .page-hero .updated { display: inline-block; margin-top: 22px; font-size: 13px; color: rgba(255,255,255,0.85); border: 1px solid rgba(255,255,255,0.35); border-radius: 999px; padding: 6px 16px; }
+
+    /* LAYOUT */
+    .legal-section { padding: 56px 40px 80px; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .eyebrow { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; color: var(--accent); margin-bottom: 10px; }
+    .layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 40px; align-items: start; margin-top: 56px; }
+
+    /* RESUMEN */
+    .summary-title { font-size: clamp(22px, 2.6vw, 30px); font-weight: 700; letter-spacing: -0.5px; margin-bottom: 22px; }
+    .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 26px 24px; transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+    .icon {
+      width: 48px; height: 48px; background: var(--accent2); border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; margin-bottom: 18px; flex-shrink: 0;
+    }
+    .icon svg { width: 24px; height: 24px; stroke: var(--accent); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .card h3 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+    .card p { font-size: 14px; color: var(--text2); line-height: 1.65; }
+
+    /* MENÚ LATERAL */
+    .toc { position: sticky; top: 98px; }
+    .toc h2 { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent); margin-bottom: 12px; padding-left: 14px; }
+    .toc ol { list-style: none; border-left: 2px solid var(--border); }
+    .toc li a {
+      display: block; padding: 7px 14px; margin-left: -2px; border-left: 2px solid transparent;
+      font-size: 14px; color: var(--text2); text-decoration: none; transition: color 0.2s, border-color 0.2s, background 0.2s;
+    }
+    .toc li a:hover { color: var(--accent); }
+    .toc li a.active { color: var(--accent); border-left-color: var(--accent); font-weight: 600; background: linear-gradient(90deg, var(--accent2), transparent); }
+    .toc-mobile { display: none; background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 20px; }
+    .toc-mobile summary { cursor: pointer; padding: 16px 20px; font-size: 14px; font-weight: 600; list-style: none; }
+    .toc-mobile summary::-webkit-details-marker { display: none; }
+    .toc-mobile summary::after { content: "▾"; float: right; color: var(--accent); }
+    .toc-mobile ol { list-style: none; padding: 0 20px 16px; }
+    .toc-mobile li a { display: block; padding: 7px 0; font-size: 14px; color: var(--text2); text-decoration: none; }
+
+    /* BLOQUES */
+    .content { min-width: 0; }
+    .block {
+      background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 36px; margin-bottom: 20px; scroll-margin-top: 96px;
+    }
+    .block-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .badge {
+      width: 36px; height: 36px; border-radius: 50%; background: var(--accent2); color: var(--accent);
+      font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .block h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.3px; line-height: 1.25; }
+    .block p { font-size: 15px; line-height: 1.75; margin-bottom: 14px; }
+    .block p:last-child { margin-bottom: 0; }
+    .block a { color: var(--accent); }
+    .muted { color: var(--text2); }
+    .note { font-size: 13.5px !important; color: var(--text2); }
+
+    /* Tarjetas pequeñas dentro de un bloque */
+    .mini-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 6px 0 16px; }
+    .mini {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px;
+    }
+    .mini h3 { font-size: 14.5px; font-weight: 600; margin-bottom: 6px; }
+    .mini p { font-size: 13.5px !important; color: var(--text2); line-height: 1.6 !important; margin: 0 !important; }
+    .mini .tag { display: inline-block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); margin-bottom: 8px; }
+    .mini-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    /* Lista con tildes */
+    .checks { list-style: none; margin: 4px 0 16px; }
+    .checks li { position: relative; padding-left: 34px; margin-bottom: 12px; font-size: 15px; line-height: 1.65; }
+    .checks li::before {
+      content: "✓"; position: absolute; left: 0; top: 1px; width: 22px; height: 22px; border-radius: 50%;
+      background: var(--accent2); color: var(--accent); font-size: 12px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* Flujo */
+    .flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px; margin: 6px 0 14px; }
+    .step { position: relative; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 20px 16px; text-align: center; }
+    .step .icon { margin: 0 auto 12px; width: 44px; height: 44px; background: var(--bg2); }
+    .step h3 { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+    .step p { font-size: 12.5px !important; color: var(--text2); line-height: 1.55 !important; margin: 0 !important; }
+    .step:not(:last-child)::after { content: "→"; position: absolute; right: -24px; top: 44px; color: var(--accent); font-weight: 700; font-size: 18px; }
+
+    /* Cronología de conservación */
+    .rows { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin: 4px 0 14px; }
+    .row { display: grid; grid-template-columns: 38% 1fr; }
+    .row + .row { border-top: 1px solid var(--border); }
+    .row .k { background: var(--bg); padding: 14px 18px; font-size: 14px; font-weight: 600; }
+    .row .v { padding: 14px 18px; font-size: 14px; color: var(--text2); line-height: 1.6; }
+
+    /* Aviso destacado */
+    .callout { background: var(--accent2); border-left: 4px solid var(--accent); border-radius: 8px; padding: 20px 24px; margin: 4px 0 6px; }
+    .callout p { font-size: 15px; margin: 0 !important; }
+    .callout strong { display: block; margin-bottom: 4px; }
+
+    /* Pasos numerados */
+    .steps { list-style: none; counter-reset: paso; margin: 4px 0 20px; }
+    .steps li { counter-increment: paso; position: relative; padding: 4px 0 18px 52px; font-size: 15px; line-height: 1.65; }
+    .steps li::before {
+      content: counter(paso); position: absolute; left: 0; top: 0; width: 34px; height: 34px; border-radius: 50%;
+      background: var(--accent); color: #fff; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+    }
+    .steps li:not(:last-child)::after { content: ""; position: absolute; left: 16px; top: 38px; bottom: 4px; width: 2px; background: var(--border); }
+
+    /* Botones */
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+    .btn {
+      display: inline-block; background: var(--accent); color: #fff !important; font-size: 15px; font-weight: 600;
+      padding: 13px 28px; border-radius: 8px; text-decoration: none !important; transition: background 0.2s, transform 0.15s;
+    }
+    .btn:hover { background: #163e8a; transform: translateY(-1px); }
+    .btn.outline { background: transparent; color: var(--accent) !important; border: 1.5px solid var(--accent); padding: 11.5px 26.5px; }
+    .btn.outline:hover { background: var(--accent2); }
+
+    /* Banda de contacto */
+    .cta {
+      background: linear-gradient(135deg, #0f2d6b 0%, #1a4fa8 60%, #2563c4 100%);
+      color: #fff; border-radius: var(--radius); padding: 44px 36px; text-align: center; margin-bottom: 0;
+    }
+    .cta h2 { font-size: 24px; font-weight: 700; letter-spacing: -0.4px; margin-bottom: 10px; }
+    .cta p { font-size: 15px; color: rgba(255,255,255,0.8); max-width: 520px; margin: 0 auto 22px; }
+    .cta .btn { background: #fff; color: var(--accent) !important; }
+    .cta .btn:hover { background: #fff; box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+    .cta .btn.outline { background: transparent; color: #fff !important; border: 1.5px solid rgba(255,255,255,0.5); }
+    .cta .btn.outline:hover { background: rgba(255,255,255,0.1); box-shadow: none; }
+    .cta .btn-row { justify-content: center; }
+
+    footer { background: #0f2d6b; color: rgba(255,255,255,0.7); text-align: center; padding: 32px 40px; font-size: 13px; }
+    footer strong { color: #fff; }
+    footer a { color: rgba(255,255,255,0.7); text-decoration: none; }
+    footer a:hover { color: #fff; }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 40px; }
+      .toc { display: none; }
+      .toc-mobile { display: block; }
+    }
+    @media (max-width: 700px) {
+      nav { padding: 0 20px; }
+      nav ul { display: none; }
+      .brand img { height: 72px; }
+      .logo { font-size: 30px; }
+      .logo span { font-size: 26px; }
+      .page-hero { padding: 60px 24px; }
+      .legal-section { padding: 40px 20px 60px; }
+      .block { padding: 26px 20px; }
+      .block h2 { font-size: 19px; }
+      .mini-grid, .mini-grid.three { grid-template-columns: minmax(0, 1fr); }
+      .flow { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+      .step:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -30px; transform: translateX(-50%); }
+      .row { grid-template-columns: 1fr; }
+      .cta { padding: 34px 22px; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/" class="brand">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADICAYAAACtWK6eAAArJUlEQVR42u19d5ykZZX1Ofd9q6rDBIYwzMAw6CBBQEEBQXISMACKC5gWkWRAxW8N7IpSXaKri6jfuqwBkUXFAJhAXT8FScqCgeAASk5DnhmY2N1V9T73fn88zxuqulFgDTM9z/n9arq6urq7pus5783nAhERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERFrLhj/BH9jmBEEYABGntvfvwmgNQIDafEPGrH2E8KMaJqgaTLZUxIAjT9zk6f/+YKmiZnRzOIFL1qQtYQUuXVoUfM/dA1A20wA2FdvHJ17zaravLvHrZM25PmWyE4ru2oZBCICVUWaAkMpMABYzfTXA6YPb91gfbdhXfa6FzbunSbMxg3QYJC8efEktBEYo4WJBFlzOGHkCIgWAHhS1AB0zNKRn47OuWpMtl8qyXbLXbLbMudqnZrMV9gLTJBpKkM6IA0wmApWbrmV6bhxGsZELa2Ti4dS3DEzsfunqf52u2ny0DGzO7e9Yv6K5Q3OXd2JZIkEWeOsRbAUDQAP37lkxvF3bLDDH1a4vZ/o6g7jwh26gs1sIB00qZAAgAhgBoBOIQyPG5D4+wzvkolI7kBRAKTh+zIgzbJVwwke3aAm926S2pW71NpXf3anoVsGyNXtClkiUSJB/nZomuTWIgXQNZv+D9/t7vjbldh/qcn+bdqOWT2dkZNBDDDLDIRBCKQEYIQAEAIC5lbDgiVhQhCWu08GGmD+TTPCKABAQoSWAiYAHFDvZE/NTHjj/FQvP3J27YpTt8LChBzX4nV7MkdEgvz1slCgNQBceaut/87rO4ct6sqxyw0vcfV0BlP4wABOKy4TQXpCJDkpwmmvuFUm9Bai+nhgRWFNwttGWkiImflXRv/MRIjEk2VIdek8c9fv3LBvfHOP+k9ScpWL72IkyF8vxqA2AJx5+fi2X7obR9zfSV81ZrYrGql458WpP+xGJGThNokBQpDhSp8TICcMq4+xJAwNZO5uGSAVguSvDQYw978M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40zse8TnSerTvb5oQSJA0khC7XSfBjY75V8+cumvvvaju9/z6HLuBOv6UQ8fwnt3PlyhhTCDmGUqALhg0+GlR79yu8//68cO/k+SSwFIqFRO6laRqXY++4GX89rPe3I4mky4gLESZ1TE3nprfRMr6EUnDM0IE+cEHITb5tAbknddeApnDFyLrJ1fICI5ogV55tYkESBztvmrjv7Gyb+6+aGjV66y+RADE1GE1dAKATIVIMOmGzSW7L/rlt//0lmHnjd77vCvV492n95qhFoHawPWOf24PeXm/zo3kbGt1ahkPg3em3mqlFN6ZjcmtRhF10kQGVUVJkA27YWPcc+3fy55/SkXkHzENzsa1rUiYCTIX2ieBGjp8FCKS75787an//tVH1p4z9KjV7WHB2AdIOsgHRzE5hvVl+y+w8bf/9cPHHTe9rvM+/XyFeOFBNFkB6+okpuJa73lZC787qmStjf1o7JhwyL7LAT7uud6yGClSmIhzUPzuVwnAiBrzO1i64MvsJP/68v1wYFfw7URg/FIkL+UNQl3rX7BBdcfcs7Fdxx93wNL9txisxnL9t51i29/7J/2umK9uTN+E4iBpwvEC5fK61Y13Mkvfz8fv6ElSTdVFSVMzCozV/3vlkwSe1S+ZvTiVwqDBE2SrD5bZesDfymvPvUcbPPiC0k6AyT8x6LViATBXzQdDAAzpzfw+L3Lt2ls2Bit1fhglpXFx5GRkUkPXi7oBqawKy57Hr52/Kezp+59XdJAQhPfG1iZawJ71IUmaWMPxUrCRGhKQKjFVKEb3PRJbnnAjbb3id9Idt7zEpLLc9XFaDUiQf7qblflYWk2DSMj+DNXZMJMB92ph72J913xDklGdzY/k16Idvmmw77V1OxpnzIIIeKtBEwpUij3wNVndLDe82+3Lfa7xg5+33cWb7H5TZuSozkx8DTkjYgE+YurpjSbIxx5hgfOzOrZh1+7F++99h3UFUeIdMUpsiQRqjP6Vq5c4arssi1aR7xwNiSvqOf0TBK4xqy2TZ9zJ2ZvezV2ee1l6SFv/A0Hpj2G9uoi3sFIdKciQdZEGuXB+Bnv23/89h+fnbjHtqylmqLT9jtKchJoaPyRXv3sQrRNACQ1GAbgZGCxDW20TGZtejPmb3+DbXvITZ39D7p1eGD6I2ivKloY0WwyWoxIkLWDKMuXb9BeunLDZNFtm9s9N7wY9/xOk8FkF4yu3ByrFmdwbVrWhWVdL5KQpkBSB2vTYDM2NmPteltvzmOy2Y7L3aY7/ra+20uXA1jEpK7QbiRFxFS7LqUws8TMhs1s6M/d0BiedELaALHmmrN2ISLiOQf31mz6wxwUqJ6t3KgnQ0mISIroYk150jzLRaURERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERF/F/x/wEWX51WcnUgAAAAASUVORK5CYII=" alt="Canecorp">
+      <div class="logo">Cane<span>corp</span></div>
+    </a>
+    <ul>
+      <li><a href="/#servicios">Servicios</a></li>
+      <li><a href="/#nosotros">Nosotros</a></li>
+      <li><a href="/blog/">Blog</a></li>
+      <li><a href="/#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-hero">
+    <p class="section-label">Legal</p>
+    <h1>Política de privacidad</h1>
+    <p>Cómo tratamos los datos personales en este sitio y en Atlas B1 para WhatsApp.</p>
+    <span class="updated">Última actualización: 7 de diciembre de 2026</span>
+  </div>
+
+  <section class="legal-section">
+    <div class="container">
+
+      <p class="eyebrow">Resumen</p>
+      <h2 class="summary-title">Puntos principales</h2>
+      <div class="summary">
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <h3>Qué recibimos</h3>
+          <p>Los mensajes y audios que enviás por WhatsApp a Atlas B1 y los datos que completás en el formulario de contacto.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+          <h3>Finalidad</h3>
+          <p>Transcribir audios, elaborar minutas, registrar actividades en SAP y responder consultas.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <h3>Sin venta ni publicidad</h3>
+          <p>No vendemos datos personales ni los utilizamos con fines publicitarios.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg></div>
+          <h3>Control del titular</h3>
+          <p>Nada se registra en SAP sin tu confirmación, y podés solicitar la eliminación de tus datos en cualquier momento.</p>
+        </div>
+      </div>
+
+      <div class="layout">
+
+        <aside class="toc" aria-label="Índice">
+          <h2>En esta página</h2>
+          <ol>
+            <li><a href="#recorrido">Recorrido de un audio</a></li>
+            <li><a href="#quienes-somos">Quiénes somos</a></li>
+            <li><a href="#alcance">A qué se aplica</a></li>
+            <li><a href="#datos">Qué datos tratamos</a></li>
+            <li><a href="#finalidades">Para qué los usamos</a></li>
+            <li><a href="#control-humano">Control humano</a></li>
+            <li><a href="#terceros">Con quién los compartimos</a></li>
+            <li><a href="#transferencias">Dónde se procesan</a></li>
+            <li><a href="#conservacion">Cuánto los conservamos</a></li>
+            <li><a href="#seguridad">Cómo los protegemos</a></li>
+            <li><a href="#derechos">Tus derechos</a></li>
+            <li><a href="#eliminar-datos">Eliminación de datos</a></li>
+            <li><a href="#menores">Menores de edad</a></li>
+            <li><a href="#cambios">Cambios en la política</a></li>
+            <li><a href="#contacto-privacidad">Contacto</a></li>
+          </ol>
+        </aside>
+
+        <main class="content">
+
+          <details class="toc-mobile">
+            <summary>Ir a una sección</summary>
+            <ol>
+              <li><a href="#recorrido">Recorrido de un audio</a></li>
+              <li><a href="#quienes-somos">Quiénes somos</a></li>
+              <li><a href="#alcance">A qué se aplica</a></li>
+              <li><a href="#datos">Qué datos tratamos</a></li>
+              <li><a href="#finalidades">Para qué los usamos</a></li>
+              <li><a href="#control-humano">Control humano</a></li>
+              <li><a href="#terceros">Con quién los compartimos</a></li>
+              <li><a href="#transferencias">Dónde se procesan</a></li>
+              <li><a href="#conservacion">Cuánto los conservamos</a></li>
+              <li><a href="#seguridad">Cómo los protegemos</a></li>
+              <li><a href="#derechos">Tus derechos</a></li>
+              <li><a href="#eliminar-datos">Eliminación de datos</a></li>
+              <li><a href="#menores">Menores de edad</a></li>
+              <li><a href="#cambios">Cambios en la política</a></li>
+              <li><a href="#contacto-privacidad">Contacto</a></li>
+            </ol>
+          </details>
+
+          <article class="block" id="recorrido">
+            <div class="block-head"><div class="badge">↔</div><h2>Recorrido de un audio</h2></div>
+            <div class="flow">
+              <div class="step">
+                <div class="icon"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+                <h3>Usuario</h3>
+                <p>Envía un audio por WhatsApp después de una reunión.</p>
+              </div>
+              <div class="step">
+                <div class="icon"><svg viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></div>
+                <h3>Meta (WhatsApp)</h3>
+                <p>Transporta el mensaje hasta nuestro servicio.</p>
+              </div>
+              <div class="step">
+                <div class="icon"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></div>
+                <h3>Atlas B1</h3>
+                <p>Transcribe el audio y prepara la minuta.</p>
+              </div>
+              <div class="step">
+                <div class="icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
+                <h3>SAP de la empresa</h3>
+                <p>Registra la actividad solo si el usuario lo confirma en el chat.</p>
+              </div>
+            </div>
+            <p class="note">En el tercer paso participan además proveedores de transcripción y de infraestructura en la nube, que se detallan más adelante.</p>
+          </article>
+
+          <article class="block" id="quienes-somos">
+            <div class="block-head"><div class="badge">1</div><h2>Quiénes somos</h2></div>
+            <p>Canecorp es una consultora de servicios IT especializada en SAP Business One para empresas de Argentina. Es la responsable del tratamiento de los datos personales descriptos en esta política.</p>
+            <p>Para consultas sobre privacidad, podés comunicarte a <a href="mailto:rcanevaro@canecorp.com.ar">rcanevaro@canecorp.com.ar</a>.</p>
+          </article>
+
+          <article class="block" id="alcance">
+            <div class="block-head"><div class="badge">2</div><h2>A qué se aplica</h2></div>
+            <div class="mini-grid">
+              <div class="mini">
+                <span class="tag">Sitio web</span>
+                <h3>canecorp.com.ar</h3>
+                <p>En particular, el formulario de contacto.</p>
+              </div>
+              <div class="mini">
+                <span class="tag">Servicio</span>
+                <h3>Atlas B1</h3>
+                <p>Se usa por WhatsApp y se conecta con el SAP Business One de cada empresa cliente. Por ejemplo: un vendedor envía un audio tras una reunión y recibe una minuta, y se registra una actividad en SAP.</p>
+              </div>
+            </div>
+            <p>En Atlas B1 trabajamos para empresas clientes. Cada empresa decide qué personas de su equipo pueden usar el servicio y es la titular de la información que está en su propio SAP. Canecorp trata esa información por cuenta de la empresa y siguiendo sus instrucciones, como prevé el artículo 25 de la Ley 25.326.</p>
+          </article>
+
+          <article class="block" id="datos">
+            <div class="block-head"><div class="badge">3</div><h2>Qué datos tratamos</h2></div>
+            <div class="mini-grid">
+              <div class="mini">
+                <h3>Datos del formulario de contacto</h3>
+                <p>Nombre, empresa, correo, mensaje y, opcionalmente, teléfono. Se usan para responder tu consulta.</p>
+              </div>
+              <div class="mini">
+                <h3>Número de WhatsApp y usuario autorizado</h3>
+                <p>Para saber qué persona de qué empresa escribe y permitir solo a los usuarios que su empresa autorizó.</p>
+              </div>
+              <div class="mini">
+                <h3>Mensajes de texto y audios</h3>
+                <p>El contenido que el usuario nos envía para que lo procesemos, por ejemplo el audio de una reunión.</p>
+              </div>
+              <div class="mini">
+                <h3>Transcripciones y minutas</h3>
+                <p>El texto que generamos a partir de los audios y el documento de minuta que se devuelve al usuario.</p>
+              </div>
+              <div class="mini">
+                <h3>Referencias del ERP</h3>
+                <p>Códigos de clientes, oportunidades y documentos de SAP para asociar una actividad. No guardamos copias de precios, stock ni saldos: el ERP de la empresa es la fuente de datos.</p>
+              </div>
+              <div class="mini">
+                <h3>Datos técnicos de operación</h3>
+                <p>Identificadores de mensaje, fecha y hora, estado del procesamiento y tipo de error, para que el servicio funcione y para resolver problemas.</p>
+              </div>
+            </div>
+            <p class="note">Los audios y mensajes pueden mencionar a clientes, proveedores u otras personas de la empresa. Pedimos a nuestros clientes que informen a esas personas cuando corresponda.</p>
+          </article>
+
+          <article class="block" id="finalidades">
+            <div class="block-head"><div class="badge">4</div><h2>Para qué usamos los datos</h2></div>
+            <ul class="checks">
+              <li>Prestar el servicio Atlas B1: recibir mensajes y audios, transcribirlos, generar minutas y, si el usuario lo confirma, registrar actividades en SAP.</li>
+              <li>Responder las consultas que llegan por el formulario de contacto.</li>
+              <li>Dar soporte, mantener la seguridad del servicio y corregir errores.</li>
+              <li>Cumplir obligaciones legales.</li>
+            </ul>
+            <div class="callout"><p><strong>No vendemos datos personales ni los usamos para publicidad.</strong></p></div>
+          </article>
+
+          <article class="block" id="control-humano">
+            <div class="block-head"><div class="badge">5</div><h2>Control humano en Atlas B1</h2></div>
+            <p>Atlas B1 propone y la persona confirma. No escribimos nada en el SAP de una empresa sin que el usuario lo confirme antes en el chat de WhatsApp.</p>
+            <p>Además, siempre rigen las autorizaciones propias de SAP Business One: Atlas B1 solo puede hacer lo que el sistema de la empresa le permite.</p>
+          </article>
+
+          <article class="block" id="terceros">
+            <div class="block-head"><div class="badge">6</div><h2>Con quién compartimos los datos</h2></div>
+            <p>Para prestar el servicio usamos proveedores que tratan datos en nuestro nombre. No les permitimos usarlos para sus propios fines.</p>
+            <div class="mini-grid">
+              <div class="mini">
+                <h3>Meta Platforms (WhatsApp)</h3>
+                <p>Transmite los mensajes entre el usuario y nosotros. Meta los trata según sus propias políticas, que son independientes de esta.</p>
+              </div>
+              <div class="mini">
+                <h3>Transcripción de voz a texto</h3>
+                <p>Proveedor que convierte los audios en texto. Podemos informar su identidad a pedido.</p>
+              </div>
+              <div class="mini">
+                <h3>Infraestructura en la nube</h3>
+                <p>Almacenamiento y base de datos donde corre el servicio.</p>
+              </div>
+              <div class="mini">
+                <h3>SAP Business One de la empresa</h3>
+                <p>Destino de las actividades registradas, mediante las conexiones que cada empresa autoriza.</p>
+              </div>
+              <div class="mini">
+                <h3>Formspree</h3>
+                <p>Servicio que recibe los envíos del formulario de contacto de este sitio.</p>
+              </div>
+              <div class="mini">
+                <h3>Autoridades</h3>
+                <p>Solo cuando una ley o una orden judicial lo exija.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="block" id="transferencias">
+            <div class="block-head"><div class="badge">7</div><h2>Dónde se procesan</h2></div>
+            <p>Algunos de estos proveedores pueden procesar o almacenar datos fuera de Argentina. Cuando eso ocurre buscamos que cuenten con garantías de protección adecuadas, en línea con lo que exige la normativa argentina para las transferencias internacionales de datos.</p>
+          </article>
+
+          <article class="block" id="conservacion">
+            <div class="block-head"><div class="badge">8</div><h2>Cuánto tiempo los conservamos</h2></div>
+            <div class="rows">
+              <div class="row">
+                <div class="k">Contenido de los mensajes entrantes</div>
+                <div class="v">Se elimina de nuestra cola de procesamiento una vez procesado. Queda solo el identificador, la fecha, el estado y, si hubo una falla, el tipo de error.</div>
+              </div>
+              <div class="row">
+                <div class="k">Audios, transcripciones y minutas</div>
+                <div class="v">El tiempo necesario para prestar el servicio y el que cada empresa cliente acuerde con nosotros.</div>
+              </div>
+              <div class="row">
+                <div class="k">Formulario de contacto</div>
+                <div class="v">Mientras dure la conversación comercial y un tiempo razonable posterior.</div>
+              </div>
+            </div>
+            <p>Cuando ya no hay motivo para conservarlos, los eliminamos o los anonimizamos.</p>
+          </article>
+
+          <article class="block" id="seguridad">
+            <div class="block-head"><div class="badge">9</div><h2>Cómo los protegemos</h2></div>
+            <ul class="checks">
+              <li>Toda la comunicación se transmite cifrada (HTTPS).</li>
+              <li>Verificamos la firma criptográfica de cada mensaje que llega desde WhatsApp y descartamos los que no son auténticos.</li>
+              <li>Solo pueden usar Atlas B1 las personas que su empresa autorizó expresamente.</li>
+              <li>Lo que un tercero cargue en el sistema lo tratamos como dato, nunca como instrucción, y lo validamos antes de usarlo.</li>
+              <li>Guardamos las claves y credenciales fuera del código y limitamos el acceso interno a quienes lo necesitan.</li>
+            </ul>
+            <p class="note">Ningún sistema es invulnerable. Si detectamos un incidente que afecte tus datos, actuaremos para contenerlo y te informaremos como corresponda.</p>
+          </article>
+
+          <article class="block" id="derechos">
+            <div class="block-head"><div class="badge">10</div><h2>Tus derechos</h2></div>
+            <p>Como titular de los datos, según la Ley 25.326 de Protección de los Datos Personales, podés:</p>
+            <div class="mini-grid three">
+              <div class="mini">
+                <h3>Acceder</h3>
+                <p>A tus datos. Es gratuito a intervalos no inferiores a seis meses, salvo que acredites un interés legítimo.</p>
+              </div>
+              <div class="mini">
+                <h3>Rectificar o actualizar</h3>
+                <p>Los datos que sean inexactos o estén desactualizados.</p>
+              </div>
+              <div class="mini">
+                <h3>Suprimir</h3>
+                <p>Tus datos cuando corresponda.</p>
+              </div>
+            </div>
+            <p>Para ejercerlos, escribí a <a href="mailto:rcanevaro@canecorp.com.ar">rcanevaro@canecorp.com.ar</a> o usá el <a href="/#contacto">formulario del sitio</a>. Antes de dar curso a la solicitud, vamos a requerir que acredites tu identidad.</p>
+            <p class="note">La Agencia de Acceso a la Información Pública, en su carácter de Órgano de Control de la Ley 25.326, tiene la atribución de atender las denuncias y reclamos que se interpongan con relación al incumplimiento de las normas sobre protección de datos personales.</p>
+          </article>
+
+          <article class="block" id="eliminar-datos">
+            <div class="block-head"><div class="badge">11</div><h2>Eliminación de datos</h2></div>
+            <p>Podés solicitar la eliminación de tus datos en cualquier momento. El procedimiento es el siguiente:</p>
+            <ol class="steps">
+              <li><strong>Enviá tu solicitud</strong> a <a href="mailto:rcanevaro@canecorp.com.ar?subject=Eliminaci%C3%B3n%20de%20datos">rcanevaro@canecorp.com.ar</a> con el asunto «Eliminación de datos», o usá el <a href="/#contacto">formulario del sitio</a>.</li>
+              <li><strong>Identificate:</strong> indicá el número de WhatsApp que usaste con Atlas B1 o el correo con el que nos escribiste, y el nombre de tu empresa.</li>
+              <li><strong>Verificamos tu identidad</strong> y la de tu empresa, y eliminamos los mensajes, audios, transcripciones y minutas asociados a tu número, salvo los que debamos conservar por una obligación legal.</li>
+              <li><strong>Te confirmamos por escrito</strong> cuando esté hecho. Nuestro objetivo es completarlo dentro de los 30 días corridos.</li>
+            </ol>
+            <div class="btn-row">
+              <a class="btn" href="mailto:rcanevaro@canecorp.com.ar?subject=Eliminaci%C3%B3n%20de%20datos">Solicitar la eliminación por correo</a>
+              <a class="btn outline" href="/#contacto">Usar el formulario</a>
+            </div>
+            <p class="note" style="margin-top:18px;">Si usás Atlas B1 por indicación de tu empresa, también podés solicitar a la persona responsable en tu empresa que gestione la baja de tu usuario. Borrar el chat en tu teléfono no elimina los datos que ya recibimos, y los datos que Meta conserva se rigen por las políticas de Meta.</p>
+          </article>
+
+          <article class="block" id="menores">
+            <div class="block-head"><div class="badge">12</div><h2>Menores de edad</h2></div>
+            <p>Nuestros servicios están dirigidos a empresas y a sus equipos de trabajo. No están destinados a menores de 18 años y no recopilamos datos de menores de manera intencional.</p>
+          </article>
+
+          <article class="block" id="cambios">
+            <div class="block-head"><div class="badge">13</div><h2>Cambios en esta política</h2></div>
+            <p>Podemos actualizar esta política. Publicaremos la versión vigente en esta misma página con su fecha de actualización y, si el cambio es importante, avisaremos a nuestros clientes por los canales habituales.</p>
+          </article>
+
+          <article class="block cta" id="contacto-privacidad">
+            <h2>Consultas sobre tus datos</h2>
+            <p>Para consultas sobre esta política o sobre el tratamiento de tus datos, escribinos. También podés ejercer tus derechos o solicitar la eliminación de tus datos por este medio.</p>
+            <div class="btn-row">
+              <a class="btn" href="mailto:rcanevaro@canecorp.com.ar">rcanevaro@canecorp.com.ar</a>
+              <a class="btn outline" href="/#contacto">Formulario de contacto</a>
+            </div>
+          </article>
+
+        </main>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Canecorp</strong> — Servicios IT · SAP Business One · Argentina</p>
+    <p style="margin-top: 6px;">© 2025 Canecorp. Todos los derechos reservados. · <a href="/privacidad.html">Política de privacidad</a></p>
+    <a href="https://www.linkedin.com/in/rodolfo-canevaro-062098410" target="_blank" rel="noopener" style="color:rgba(255,255,255,0.7); text-decoration:none;">
+      💼 LinkedIn
+    </a>
+  </footer>
+
+  <script>
+    // Resalta en el menú lateral la sección que se está leyendo.
+    (function () {
+      var links = document.querySelectorAll('.toc a');
+      if (!('IntersectionObserver' in window) || !links.length) return;
+      var byId = {};
+      links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            links.forEach(function (a) { a.classList.remove('active'); });
+            var a = byId[e.target.id];
+            if (a) a.classList.add('active');
+          }
+        });
+      }, { rootMargin: '-20% 0px -70% 0px' });
+      Object.keys(byId).forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) obs.observe(el);
+      });
+    })();
+  </script>
+</body>
+</html>
